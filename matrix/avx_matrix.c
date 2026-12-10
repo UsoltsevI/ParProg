@@ -89,7 +89,7 @@ int check_result(double **C, int n) {
 
 
 int main(void) {
-    int sizes[] = {32, 64, 128, 256, 512, 1024};
+    int sizes[] = {32, 64, 128, 256, 512, 1024, 2048};
     int count = (int) (sizeof(sizes) / sizeof(sizes[0]));
 
     printf("AVX (4 x double per instruction)\n\n");

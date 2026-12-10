@@ -36,7 +36,7 @@ void naive(double **A, double **B, double **C, int n) {
 }
 
 int main(void) {
-    int sizes[] = {32, 64, 128, 256, 512, 1024};
+    int sizes[] = {32, 64, 128, 256, 512, 1024, 2048};
     int ns = sizeof(sizes) / sizeof(sizes[0]);
 
     printf("%6s %14s %10s\n", "n", "time (s)", "t(n)/t(n/2)");

@@ -105,10 +105,10 @@ int check_result(double **C, int n) {
 }
 
 int main(void) {
-    int sizes[] = {32, 64, 128, 256, 512, 1024};
+    int sizes[] = {32, 64, 128, 256, 512, 1024, 2048};
     int count = (int) (sizeof(sizes) / sizeof(sizes[0]));
 
-    printf("Final: blocked + transpose + AVX/FMA + OpenMP\n");
+    printf("Final\n");
     printf("BS = %d, threads = %d\n\n", BS, omp_get_max_threads());
     printf("%6s %16s %10s\n", "n", "time (s)", "check");
     printf("------------------------------------\n");
