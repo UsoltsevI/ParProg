@@ -1,3 +1,13 @@
 !/.gitignore
-/boundary_b3
-/results/profile_*.csv
+/cn/boundary_b3
+/cn/boundary_b3_trace
+/cn/results/profile_*.csv
+/cos/boundary_b3_cos
+/cos/boundary_b3_cos_simple
+/cos/boundary_b3_cos_trace
+/cos/boundary_b3_cosine_100
+/cos/boundary_b3_cosine_100_trace
+/experiments/boundary_b3_trig
+/experiments/boundary_b3_one_cosine
+/experiments/boundary_b3_constant
+/experiments/boundary_b3_constant_boundary

@@ -1,16 +1,21 @@
-CC ?= cc
-CFLAGS ?= -O3 -std=c11 -Wall -Wextra -Wpedantic
-OPENMP ?= -fopenmp
+CN_TARGETS = boundary_b3 boundary_b3_trace newton_cn experiments
+COS_TARGETS = boundary_b3_cos boundary_b3_cos_trace boundary_b3_cosine_100 boundary_b3_cosine_100_trace experiments_cos
+EXPERIMENT_TARGETS = boundary_b3_trig boundary_b3_one_cosine boundary_b3_constant boundary_b3_constant_boundary
 
-.PHONY: all experiments clean
+.PHONY: all clean $(CN_TARGETS) $(COS_TARGETS) $(EXPERIMENT_TARGETS)
 
-all: boundary_b3
+all: boundary_b3_cos
 
-boundary_b3: boundary_b3.c
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(OPENMP) $(LDFLAGS) -o $@ $< $(LDLIBS) -lm
+$(CN_TARGETS):
+	$(MAKE) -C cn $@
 
-experiments: boundary_b3
-	sh run_experiments.sh
+$(COS_TARGETS):
+	$(MAKE) -C cos $@
+
+$(EXPERIMENT_TARGETS):
+	$(MAKE) -C experiments $@
 
 clean:
-	$(RM) boundary_b3
+	$(MAKE) -C cn clean
+	$(MAKE) -C cos clean
+	$(MAKE) -C experiments clean

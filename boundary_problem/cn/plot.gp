@@ -37,7 +37,7 @@ plot "results/convergence.csv" using 6:11 with linespoints ls 1 title "Числ�
      2078.528*x**4 with lines ls 2 title "∝ h^4"
 
 unset logscale
-set title "Ускорение, a = 400, N = 4000"
+set title "Ускорение, a = 400"
 set xlabel "Число потоков p"
 set ylabel "Время прогонки / время редукции"
 set format x "%g"
@@ -47,7 +47,8 @@ set xrange [0.6:8.4]
 set yrange [0:*]
 set offsets 0, 0, 0.075, 0
 set key bottom right
-plot "results/scaling.csv" using 1:6 with linespoints ls 1 title "Циклическая редукция", \
-     1 with lines lc rgb "#667487" dt 2 title "Прогонка (уровень 1)"
+plot "results/scaling.csv" using 1:6 with linespoints ls 2 pt 5 title "N = 4000", \
+     "results/scaling_32000.csv" using 1:6 with linespoints ls 1 title "N = 32000", \
+     1 with lines lc rgb "#667487" dt 3 title "Прогонка"
 
 unset multiplot
